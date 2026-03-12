@@ -1,21 +1,30 @@
 # assignement:
 
 `db.employee.insertOne({empid:101,name:"raj",skilss:["react","python"],experiences:{companyName:"microsoft",yoe:3}})`
+\db.employee.insertOne({empid:101,name:"vikas",skilss:["react","c++"],experiences:{companyName:"google",yoe:5}})`
 
 1.find emps with react as skill: 
 
-`db.employee.find({skilss:"react"})`
+`db.employee.find({skills:"react"})`
 
 2.add new skills “express”:
+
 
 `db.employee.updateOne({name:"raj"}, {$push:{skills:"express"}})`
 
 3.add new experience :save experience as array
+db.employee.updateOne(
+  { empid: 101 }, 
+  { $push: { experiences: { companyName: "Google", yoe: 2 } } }
+)
 
 4.delete first experience:
 
-`db.employee.updateOne({name:"ravi"}, {$unset:{"experiences.companyName":"google"}})`
+db.employee.updateOne(
+  { name: "raj" }, 
+  { $pop: { experiences: -1 } } 
+)
 
 5.add address to employee named vikas 
 
-`db.employee.updateOne({name:"ravi"},{$set:{address:"Hyd"}})`
+`db.employee.updateOne({name:"vikas"},{$set:{address:"Hyd"}})`
